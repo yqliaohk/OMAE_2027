@@ -49,24 +49,25 @@ def chords(val, geo):
 nTwist_global = nRefAxPts_global - 1
 nTwist_foil = nRefAxPts_foil - 2
 
-# DVGeo.addGeoDVGlobal(dvName='dihedral', value=[0]*nTwist_global, func=dihedral,
+# DVGeo.addGlobalDV(dvName='dihedral', value=[0]*nTwist_global, func=dihedral,
 #                     lower=-10, upper=10, scale=1)
 
 if 't' in args.geo:
-        DVGeo_foil.addGeoDVGlobal(dvName='twist', value=[0]*nTwist_foil, func=twist,
+        DVGeo_foil.addGlobalDV(dvName='twist', value=[0]*nTwist_foil, func=twist,
                         lower=-5.0, upper=5.0, scale=0.01)
 if 'w' in args.geo:
-        DVGeo_foil.addGeoDVGlobal('sweep', func=sweep, value=numpy.tan(0.0/180.0*numpy.pi), 
+        DVGeo_foil.addGlobalDV('sweep', func=sweep, value=numpy.tan(0.0/180.0*numpy.pi), 
                     lower=numpy.tan(-30.0/180.0*numpy.pi), upper=numpy.tan(30.0/180.0*numpy.pi), scale=0.1)
 if 's' in args.geo:
-    DVGeo_foil.addGeoDVLocal('shape', lower=-0.5, upper=0.5, axis='z', scale=1.0)
+    DVGeo_foil.addLocalDV('shape', lower=-0.5, upper=0.5, axis='z', scale=1.0)
 
-DVGeo.addGeoDVGlobal('chords', func=chords, value=numpy.ones(nRefAxPts_global-4), lower=0.25, upper=1.5, scale=0.1)
+DVGeo.addGlobalDV('chords', func=chords, value=numpy.ones(nRefAxPts_global-4), lower=0.25, upper=1.5, scale=0.1)
 
-if args.section == 'naca0009':
-    DVGeo.children[0].FFD.symmPlane = 'z'
-    indSetA,indSetB = DVGeo.children[0].getSymmetricCoefList(pointSelect=None, tol = 1e-8)
-    if comm.rank == 0:
-        print('indSetA',indSetA)
-        print('indSetB',indSetB)
+# Don't consider symmetry case for now
+# if args.section == 'naca0009':
+#     DVGeo.children[0].FFD.symmPlane = 'z'
+#     indSetA,indSetB = DVGeo.children[0].getSymmetricCoefList(pointSelect=None, tol = 1e-8)
+#     if comm.rank == 0:
+#         print('indSetA',indSetA)
+#         print('indSetB',indSetB)
 
